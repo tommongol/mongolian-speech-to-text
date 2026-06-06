@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Монгол Яриаг Текст Болгох AI</title>
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Main Container -->
+    <main class="app-container">
+        
+        <!-- Top Hero / Banner Info (Chrome warning) -->
+        <div id="browserWarning" class="warning-banner hidden">
+            <div class="warning-content">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div class="warning-text">
+                    <h3>Хөтөчийн сануулга</h3>
+                    <p>Дуу хоолойг текст болгох систем нь зөвхөн <strong>Google Chrome</strong> хөтөч дээр бүрэн ажиллана.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- App Main Card -->
+        <section class="main-card">
+            
+            <!-- Header Section -->
+            <header class="card-header">
+                <div class="header-main">
+                    <div class="logo-area">
+                        <div class="logo-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                        </div>
+                        <div class="logo-text">
+                            <h1>Mongol STT <span>AI</span></h1>
+                            <p>Монгол хэлээр ярьсан яриаг бодит хугацаанд текст болгоно</p>
+                        </div>
+                    </div>
+
+                    <div class="header-actions">
+                        <button id="historyBtn" class="btn btn-secondary flex-center gap-1.5" title="Бичлэгийн түүх харах">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+                            Түүх харах
+                        </button>
+                        <button id="helpBtn" class="btn btn-secondary flex-center gap-1.5" title="Зааварчилгаа унших">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            Хэрэглэх заавар
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Usage Tracker (Simulated Tokens) -->
+            <div class="token-tracker-section">
+                <div class="tracker-box">
+                    <div class="tracker-header">
+                        <span class="tracker-title">Өдрийн токений хэрэглээ</span>
+                        <div class="tracker-stats">
+                            <span id="usageText" class="usage-text">0 / 1,000,000 токен</span>
+                            <button id="resetUsageBtn" class="btn-reset" title="Тоолуурыг дахин тохируулах">Дахин эхлүүлэх</button>
+                        </div>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="usageBar" class="progress-bar-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="tracker-footer">
+                        <span id="usagePercent">0% ашигласан</span>
+                        <span id="usageRemain">1,000,000 токен үлдсэн</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workspace Section -->
+            <div class="workspace-body">
+                
+                <!-- STT Controls -->
+                <div class="controls-bar">
+                    <div class="action-buttons-group">
+                        <button id="startBtn" class="btn btn-primary flex-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                            Эхлүүлэх
+                        </button>
+                        <button id="stopBtn" class="btn btn-danger flex-center gap-2" disabled>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
+                            Зогсоох
+                        </button>
+                    </div>
+
+                    <div class="util-buttons-group">
+                        <button id="copyBtn" class="btn btn-outline flex-center gap-1.5" title="Текстийг хуулах">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            Хуулах
+                        </button>
+                        <button id="saveBtn" class="btn btn-outline btn-save flex-center gap-1.5" title="Хөтөчид хадгалах">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                            Хадгалах
+                        </button>
+                        <button id="clearBtn" class="btn btn-outline btn-clear flex-center gap-1.5" title="Бичвэрийг арилгах">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                            Арилгах
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mic Hint & Status Indicator -->
+                <div class="status-row">
+                    <div id="micHint" class="mic-hint flex-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        <span>Эхлүүлэхийн өмнө микрофондоо ойртоно уу.</span>
+                    </div>
+                    
+                    <div id="statusBar" class="status-bar state-ready">
+                        <div id="statusDot" class="status-dot"></div>
+                        <span id="statusText" class="status-text">Бэлэн</span>
+                    </div>
+                </div>
+
+                <!-- Textarea Editor -->
+                <div class="editor-container">
+                    <textarea id="output" placeholder="Таны яриа энд бичигдэнэ..."></textarea>
+                    
+                    <!-- Real-time counters -->
+                    <div class="text-stats-bar">
+                        <div class="stat-pill">Үг: <span id="wordCount">0</span></div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-pill">Тэмдэгт: <span id="charCount">0</span></div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-pill accent">Токен (~): <span id="tokenCount">0</span></div>
+                    </div>
+                </div>
+
+                <!-- AI Assistant Panel -->
+                <div class="ai-section">
+                    <div class="ai-header flex-center gap-2">
+                        <div class="ai-spark-icon">✨</div>
+                        <h2>Хиймэл оюуны туслах</h2>
+                    </div>
+
+                    <div class="ai-actions-grid">
+                        <button id="fixGrammarBtn" class="btn btn-ai btn-ai-grammar">✨ Найруулга &amp; Алдаа засах</button>
+                        <button id="summarizeBtn" class="btn btn-ai btn-ai-summary">✨ Гол санааг товчлох</button>
+                        <button id="translateEnBtn" class="btn btn-ai btn-ai-translate">✨ Англи руу хөрвүүлэх</button>
+                        <button id="translateJpBtn" class="btn btn-ai btn-ai-translate">✨ Япон руу хөрвүүлэх</button>
+                        <button id="translateZhBtn" class="btn btn-ai btn-ai-translate">✨ Хятад руу хөрвүүлэх</button>
+                    </div>
+
+                    <!-- AI Result Output -->
+                    <div id="aiOutputContainer" class="ai-output-container hidden">
+                        <div class="ai-output-label-row">
+                            <span class="ai-result-label">AI боловсруулалтын үр дүн:</span>
+                            <div id="aiLoading" class="ai-loader-container hidden">
+                                <svg class="spin-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+                                <span id="aiLoadingText">Боловсруулж байна...</span>
+                            </div>
+                        </div>
+                        <div class="ai-textarea-wrapper">
+                            <textarea id="aiOutput" readonly placeholder="AI туслахын хариу энд гарч ирнэ..."></textarea>
+                            <div class="ai-textarea-footer">
+                                <button id="copyAiBtn" class="btn btn-sm btn-secondary">Хуулах</button>
+                            </div>
+                        </div>
+                        
+                        <!-- AI Stats -->
+                        <div class="text-stats-bar ai-stats-bar">
+                            <div class="stat-pill">Үг: <span id="aiWordCount">0</span></div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-pill">Тэмдэгт: <span id="aiCharCount">0</span></div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-pill accent-purple">Токен (~): <span id="aiTokenCount">0</span></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 Mongol STT. Бүх эрх хамгаалагдсан. Бүртгэл шаардлагагүй хувилбар.</p>
+        </footer>
+    </main>
+
+    <!-- ══ SLIDING HISTORY DRAWER ════════════════════════════════════════════════ -->
+    <div id="historyOverlay" class="drawer-overlay hidden"></div>
+    <aside id="historyDrawer" class="history-drawer hidden">
+        <div class="drawer-header">
+            <h2>Хадгалагдсан түүх</h2>
+            <button id="closeHistoryBtn" class="btn-close" title="Хаах">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div id="historyList" class="drawer-content">
+            <!-- Loaded dynamically from localStorage -->
+            <p class="empty-state">Хадгалсан бичвэр одоогоор байхгүй байна.</p>
+        </div>
+    </aside>
+
+    <!-- ══ HELP INSTRUCTION MODAL ═══════════════════════════════════════════════ -->
+    <div id="instructionModal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>Монгол яриаг текст болгох заавар</h2>
+                <button id="closeModalBtn" class="btn-close" title="Хаах">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-content">
+                <ol class="steps-list">
+                    <li>
+                        <div class="step-num">1</div>
+                        <div class="step-body">
+                            <h3>"Эхлүүлэх" товчийг дарах</h3>
+                            <p>Микрофоны зөвшөөрлийг олгож, монгол хэлээр тод ярина уу. Chrome хөтөч дээр хамгийн сайн ажилладаг болохыг анхаарна уу.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-num">2</div>
+                        <div class="step-body">
+                            <h3>"Зогсоох" болон "Хадгалах"</h3>
+                            <p>Ярьж дуусаад зогсоох товчийг дарж, "Хадгалах" товчоор өөрийн түүхийн санд (хөтөчийн localStorage) хадгалах боломжтой.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-num">3</div>
+                        <div class="step-body">
+                            <h3>AI туслах ашиглах</h3>
+                            <p>Үүссэн бичвэрийг зөв бичих дүрмийн дагуу засаж найруулах, гол санааг товчлох, эсвэл Англи, Япон, Хятад хэл рүү хөрвүүлэх боломжтой.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+            <div class="modal-footer">
+                <button id="closeModalBtn2" class="btn btn-primary w-full">Ойлголоо</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ TOAST NOTIFICATIONS ══════════════════════════════════════════════════ -->
+    <div id="saveToast" class="toast hidden">
+        <div class="toast-content flex-center gap-2">
+            <svg id="toastIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span id="toastText">Амжилттай хадгалагдлаа!</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

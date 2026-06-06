@@ -1,0 +1,10 @@
+{
+  "name": "mongolian-speech-to-text",
+  "version": "1.0.0",
+  "description": "A premium web application for converting spoken Mongolian speech to text with AI editing.",
+  "type": "module",
+  "scripts": {
+    "dev": "npx vercel dev"
+  },
+  "dependencies": {}
+}
